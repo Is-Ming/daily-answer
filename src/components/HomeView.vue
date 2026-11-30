@@ -13,12 +13,12 @@ const hasReporter = computed(() => !!detectReporter())
 
 const rules = [
   '每天一题，全网同题，次日零点换题。',
+  '开局给一条两字提示词，每猜错一次多给一条。机会用完还没猜中，这局就输了。',
+  '答案分两种。成语 6 次机会、7 条提示；历史人物 7 次机会、8 条提示。',
+  '答案字数一开局就标出来，只认完整答案。',
+  '点「锦囊」可以拿最后一条提示。不扣机会，但「无提示获胜」就没了。',
+  '难度分五级，一星最易，五星最难。',
   '玩法灵感来自《中国成语大会》的「双音节对抗」环节。',
-  '题目会给出一组两字提示词，每条都指向同一个答案。',
-  '答案只有两种：成语，或者历史人物。',
-  '每猜错一次，多亮一条提示；用完机会仍未猜中即失败。',
-  '卡住时可以点「锦囊」，会给一条提示。',
-  '题目按难度分五级，一星最易，五星最难。',
 ]
 
 // 规则页示例（设计文档 §4.1：必须用示例题，不能用今日题）
@@ -46,14 +46,14 @@ function start() {
       <div class="ex-hints">
         <span v-for="w in exampleHints" :key="w" class="ex-word">{{ w }}</span>
       </div>
-      <p class="ex-note">这些词都指向同一个答案。假设你猜了「沉着冷静」：</p>
+      <p class="ex-note">这五个词指向同一个答案。假设你猜「沉着冷静」：</p>
       <TileRow word="沉着冷静" answer="破釜沉舟" />
       <p class="ex-note">
-        「沉」在答案里但位置不对，是<b class="t-mis">橙色</b>；没有的字是<b class="t-gray">灰色</b>。
+        「沉」在答案里，但位置不对，标<b class="t-mis">橙色</b>。答案里没有的字，标<b class="t-gray">灰色</b>。
       </p>
       <TileRow word="破釜沉舟" answer="破釜沉舟" />
       <p class="ex-note">
-        字和位置全部对上，<b class="t-ok">整行变绿</b>——就是这样猜中的。释义与典故在结算页揭晓。
+        字和位置全对上，<b class="t-ok">整行变绿</b>，这就算猜中。释义和典故在结算页揭晓。
       </p>
     </section>
 
@@ -62,7 +62,7 @@ function start() {
     </button>
 
     <footer class="foot">
-      <p v-if="hasReporter">本站收集匿名统计数据，不包含任何个人信息。</p>
+      <p v-if="hasReporter">本站会记录匿名统计，不涉及任何个人信息。</p>
       <p><a href="https://github.com/your-name/daily-answer" target="_blank" rel="noopener">Source Code</a> · {{ SITE_URL }}</p>
     </footer>
   </div>
